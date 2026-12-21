@@ -103,9 +103,9 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
     </div>
     <div class="section-title">📸 بطاقات ذكرياتنا</div>
     <div class="cards-grid">
-        <div class="card photo-card"><img id="img1" alt="ذكرى 1"><p>نورك منور حياتي دايماً 💙✨</p></div>
-        <div class="card photo-card"><img id="img2" alt="ذكرى 2"><p>أحلى وألطف حاجة بتفرح قلبي كل يوم 🥰</p></div>
-        <div class="card photo-card"><img id="img3" alt="ذكرى 3"><p>مهما بعدتنا المسافات، مكانك جوه قلبي 💋❤️</p></div>
+        <div class="card photo-card"><img src="photo1.jpg" alt="ذكرى 1"><p>نورك منور حياتي دايماً 💙✨</p></div>
+        <div class="card photo-card"><img src="photo2.jpg" alt="ذكرى 2"><p>أحلى وألطف حاجة بتفرح قلبي كل يوم 🥰</p></div>
+        <div class="card photo-card"><img src="photo3.jpg" alt="ذكرى 3"><p>مهما بعدتنا المسافات، مكانك جوه قلبي 💋❤️</p></div>
     </div>
     <div class="gift-section">
         <button class="gift-btn" onclick="openGift()">إضغط هنا 💌</button>
@@ -120,12 +120,8 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
 </div>
 <script>
 const correctPassword = "M.S i love you";
-const p = ["https://wsrv","nl/?url=files","catbox","moe/"].join(".");
 const music = document.getElementById("bg-music");
 const musicBtn = document.getElementById("music-btn");
-document.getElementById("img1").src = p + "e242or.jpg";
-document.getElementById("img2").src = p + "4svp6t.jpg";
-document.getElementById("img3").src = p + "khoehk.jpg";
 const hearts = ["❤️","💖","💕","💗","💓"];
 setInterval(() => {
     const h = document.createElement("div");

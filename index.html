@@ -15,14 +15,9 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
 @keyframes touchPop{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(-50%,-95px) scale(1.6);opacity:0}}
 .confetti{position:fixed;top:-20px;z-index:10002;pointer-events:none;animation:confettiFall linear forwards}
 @keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}
-#login-screen,#search-screen,#time-screen{position:fixed;inset:0;background:rgba(10,10,25,.96);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;padding:20px;text-align:center}
+#login-screen,#search-screen{position:fixed;inset:0;background:rgba(10,10,25,.96);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;padding:20px;text-align:center}
 #search-screen{display:none;z-index:9998;background:rgba(11,11,26,.96)}
-#time-screen{display:none;z-index:9997;background:rgba(12,12,28,.97)}
-.login-box,.time-box{background:rgba(255,255,255,.08);padding:35px 25px;border-radius:25px;border:1px solid rgba(255,107,129,.3);max-width:360px;width:100%}
-.time-box{max-width:480px;border:1px solid rgba(255,107,129,.5);box-shadow:0 10px 35px rgba(255,107,129,.2);animation:pop .5s ease}
-.time-box .t-icon{font-size:45px;display:block;margin-bottom:12px}
-.time-box h3{color:#ff8fa3;font-size:22px;margin-bottom:15px}
-.time-box p{font-size:18px;line-height:1.95;color:#fff;min-height:110px;margin-bottom:25px}
+.login-box{background:rgba(255,255,255,.08);padding:35px 25px;border-radius:25px;border:1px solid rgba(255,107,129,.3);max-width:360px;width:100%}
 .login-box h2{margin-bottom:10px;color:#ff6b81}
 .login-box p{margin-bottom:20px;font-size:14px;color:#ddd}
 .login-box input{width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;margin-bottom:15px;text-align:center;font-size:18px;outline:none}
@@ -84,15 +79,7 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
     <div id="search-result">
         <h2>✨ وجدناها ✨</h2>
         <p>هي سووجى نن عيونك ❤️</p>
-        <button class="enter-btn" onclick="openTimeScreen()">ادخل لباقي المفاجأة 🎁</button>
-    </div>
-</div>
-<div id="time-screen">
-    <div class="time-box">
-        <span class="t-icon" id="time-icon">💌</span>
-        <h3 id="time-title">رسالة ليكي دلوقتي</h3>
-        <p id="time-typed-msg"></p>
-        <button class="enter-btn" id="to-main-btn" style="display:none" onclick="openMainSite()">كمّلي باقي عالمنا ❤️</button>
+        <button class="enter-btn" onclick="openMainSite()">ادخل لباقي المفاجأة 🎁</button>
     </div>
 </div>
 <div id="main-content">
@@ -183,39 +170,8 @@ function startAutoSearch() {
         setTimeout(startAutoSearch, 80);
     } else { setTimeout(() => { document.getElementById("search-result").style.display = "block"; }, 500); }
 }
-function openTimeScreen() {
-    document.getElementById("search-screen").style.display = "none";
-    document.getElementById("time-screen").style.display = "flex";
-    const hour = new Date().getHours();
-    let timeMsg = "";
-    if (hour >= 5 && hour < 12) {
-        document.getElementById("time-icon").innerText = "☀️";
-        document.getElementById("time-title").innerText = "صباح الخير يا أجمل سووجى ❤️";
-        timeMsg = "حبيت أبدأ يومي بيكي وأقولك إن وجودك في حياتي هو أحلى صباح وأجمل بداية لكل يوم جديد.. ربنا يخليكي ليا يا نن عيوني ✨";
-    } else if (hour >= 12 && hour < 18) {
-        document.getElementById("time-icon").innerText = "🌤️";
-        document.getElementById("time-title").innerText = "رسالة ليكي في نص اليوم 💕";
-        timeMsg = "مهما كان يومي زحمة أو مشغول، إنتِ دايماً في بالي وبتوحشيني في كل ثانية.. حبيت أفكرك إني بحبك أوي ❤️";
-    } else {
-        document.getElementById("time-icon").innerText = "🌙";
-        document.getElementById("time-title").innerText = "رسالة ليكي في سهر الليل ✨";
-        timeMsg = "في هدوء الليل حبيت أقولك إنك أجمل حاجة حصلتلي، وإن التفكير فيكي هو أحلى راحة لقلبي بعد أي تعب.. بحبك يا سووجى ❤️";
-    }
-    const msgBox = document.getElementById("time-typed-msg");
-    msgBox.innerHTML = "";
-    let tIndex = 0;
-    const tTimer = setInterval(() => {
-        if (tIndex < timeMsg.length) {
-            msgBox.innerHTML += timeMsg.charAt(tIndex);
-            tIndex++;
-        } else {
-            clearInterval(tTimer);
-            document.getElementById("to-main-btn").style.display = "inline-block";
-        }
-    }, 45);
-}
 function openMainSite() {
-    document.getElementById("time-screen").style.display = "none";
+    document.getElementById("search-screen").style.display = "none";
     document.getElementById("main-content").style.display = "block";
     music.play().then(() => { musicBtn.innerText = "إيقاف ⏸️"; }).catch(() => { musicBtn.innerText = "تشغيل ▶️"; });
 }

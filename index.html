@@ -11,6 +11,10 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
 #hearts-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .heart-particle{position:fixed;bottom:-40px;user-select:none;pointer-events:none;animation:floatUp linear forwards}
 @keyframes floatUp{0%{transform:translateY(0) scale(.8);opacity:0}15%{opacity:.75}85%{opacity:.5}100%{transform:translateY(-110vh) scale(1.3) rotate(25deg);opacity:0}}
+.touch-heart{position:fixed;pointer-events:none;z-index:10001;font-size:20px;animation:touchPop .9s ease-out forwards}
+@keyframes touchPop{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(-50%,-95px) scale(1.6);opacity:0}}
+.confetti{position:fixed;top:-20px;z-index:10002;pointer-events:none;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}
 #login-screen,#search-screen{position:fixed;inset:0;background:rgba(10,10,25,.96);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;padding:20px;text-align:center}
 #search-screen{display:none;z-index:9998;background:rgba(11,11,26,.96)}
 .login-box{background:rgba(255,255,255,.08);padding:35px 25px;border-radius:25px;border:1px solid rgba(255,107,129,.3);max-width:360px;width:100%}
@@ -43,15 +47,17 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
 .time-card{background:rgba(255,107,129,.15);padding:15px 5px;border-radius:16px;border:1px solid rgba(255,107,129,.4)}
 .time-card span{display:block;font-size:22px;font-weight:bold;color:#ff6b81}
 .time-card small{font-size:13px;color:#eee}
-.photo-card img{width:100%;height:auto;max-height:400px;object-fit:contain;border-radius:15px;margin-bottom:12px;border:2px solid rgba(255,107,129,.3);background:rgba(0,0,0,.2)}
+.photo-card img{width:100%;height:auto;max-height:400px;object-fit:contain;border-radius:15px;margin-bottom:12px;border:2px solid rgba(255,107,129,.3);background:rgba(0,0,0,.2);cursor:pointer;transition:transform .2s}
+.photo-card img:active{transform:scale(.97)}
 .gift-section{text-align:center;margin-top:35px}
 .gift-btn{padding:16px 38px;border:none;border-radius:50px;background:linear-gradient(45deg,#ff6b81,#ffa502);color:#fff;font-size:20px;font-weight:bold;cursor:pointer;box-shadow:0 8px 25px rgba(255,107,129,.45)}
 .gift-btn:active{transform:scale(.95)}
-#gift-modal{display:none;position:fixed;inset:0;background:rgba(10,10,25,.92);z-index:10000;justify-content:center;align-items:center;padding:20px}
-.modal-box{background:linear-gradient(135deg,#24243e,#302b63);border:2px solid #ffd32a;border-radius:25px;padding:30px 22px;max-width:460px;width:100%;text-align:center;animation:pop .4s ease;box-shadow:0 10px 35px rgba(0,0,0,.6)}
-.modal-box h3{color:#ffd32a;font-size:23px;margin-bottom:15px}
-.modal-box p{font-size:17px;line-height:1.9;color:#fff;margin-bottom:22px}
-.close-btn{padding:10px 28px;border:none;border-radius:20px;background:#ff6b81;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+#gift-modal,#img-modal{display:none;position:fixed;inset:0;background:rgba(10,10,25,.94);z-index:10000;justify-content:center;align-items:center;padding:20px}
+.modal-box{background:linear-gradient(135deg,#24243e,#302b63);border:2px solid #ffd32a;border-radius:25px;padding:28px 20px;max-width:480px;width:100%;text-align:center;animation:pop .4s ease;box-shadow:0 10px 35px rgba(0,0,0,.6)}
+.modal-box h3{color:#ffd32a;font-size:22px;margin-bottom:14px}
+.modal-box p{font-size:16px;line-height:1.95;color:#fff;margin-bottom:20px;max-height:55vh;overflow-y:auto;padding:0 6px}
+.close-btn{padding:10px 30px;border:none;border-radius:20px;background:#ff6b81;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+#full-img{max-width:95%;max-height:85vh;border-radius:18px;border:3px solid #ff6b81;box-shadow:0 0 30px rgba(255,107,129,.6)}
 </style>
 </head>
 <body>
@@ -101,11 +107,11 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
         <div class="card"><span class="card-icon">❤️</span><h4>الوعد الثالث</h4><p>هفضل أحبك لحد آخر نفس فيا وعمري ما أحب غيرك.</p></div>
         <div class="card her-card full-card"><span class="card-icon">💙</span><h4>وعد سووجى ليا</h4><p>وعد أن إحنا نفضل سوا ونحاول على قد ما نقدر نبسط بعض. ✨</p></div>
     </div>
-    <div class="section-title">📸 بطاقات ذكرياتنا</div>
+    <div class="section-title">📸 بطاقات ذكرياتنا (اضغطي على الصورة لتكبيرها)</div>
     <div class="cards-grid">
-        <div class="card photo-card"><img src="photo1.jpg" alt="ذكرى 1"><p>نورك منور حياتي دايماً 💙✨</p></div>
-        <div class="card photo-card"><img src="photo2.jpg" alt="ذكرى 2"><p>أحلى وألطف حاجة بتفرح قلبي كل يوم 🥰</p></div>
-        <div class="card photo-card"><img src="photo3.jpg" alt="ذكرى 3"><p>مهما بعدتنا المسافات، مكانك جوه قلبي 💋❤️</p></div>
+        <div class="card photo-card"><img src="photo1.jpg" onclick="zoomImg(this.src)" alt="ذكرى 1"><p>نورك منور حياتي دايماً 💙✨</p></div>
+        <div class="card photo-card"><img src="photo2.jpg" onclick="zoomImg(this.src)" alt="ذكرى 2"><p>أحلى وألطف حاجة بتفرح قلبي كل يوم 🥰</p></div>
+        <div class="card photo-card"><img src="photo3.jpg" onclick="zoomImg(this.src)" alt="ذكرى 3"><p>مهما بعدتنا المسافات، مكانك جوه قلبي 💋❤️</p></div>
     </div>
     <div class="gift-section">
         <button class="gift-btn" onclick="openGift()">إضغط هنا 💌</button>
@@ -114,9 +120,12 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
 <div id="gift-modal">
     <div class="modal-box">
         <h3>🎆 كل سنة وإنتِ معايا يا سووجى ❤️</h3>
-        <p>مع بداية سنة 2027 الجديدة، حبيت أقولك إني بحبك أكتر من أي وقت فات، وإن وجودك في حياتي هو أجمل نعمة وأحلى بداية لسنتي الجديدة. كل سنة وإنتِ ضحكتي وأماني وسندي، ويا رب السنين الجاية كلها تجمعنا على خير وفرحة ونفضل سوا العمر كله يا نن عيوني ✨💍❤️</p>
+        <p id="typed-msg"></p>
         <button class="close-btn" onclick="closeGift()">بحبك ❤️</button>
     </div>
+</div>
+<div id="img-modal" onclick="this.style.display='none'">
+    <img id="full-img" src="" alt="تكبير">
 </div>
 <script>
 const correctPassword = "M.S i love you";
@@ -133,6 +142,15 @@ setInterval(() => {
     document.getElementById("hearts-bg").appendChild(h);
     setTimeout(() => h.remove(), 9000);
 }, 550);
+document.addEventListener("pointerdown", function(e) {
+    const th = document.createElement("div");
+    th.className = "touch-heart";
+    th.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+    th.style.left = e.clientX + "px";
+    th.style.top = e.clientY + "px";
+    document.body.appendChild(th);
+    setTimeout(() => th.remove(), 900);
+});
 document.getElementById("pass-input").addEventListener("keypress", function(e) {
     if (e.key === "Enter") checkPassword();
 });
@@ -161,8 +179,33 @@ function toggleMusic() {
     if (music.paused) { music.play(); musicBtn.innerText = "إيقاف ⏸️"; }
     else { music.pause(); musicBtn.innerText = "تشغيل ▶️"; }
 }
-function openGift() { document.getElementById("gift-modal").style.display = "flex"; }
-function closeGift() { document.getElementById("gift-modal").style.display = "none"; }
+const giftText = "مع بداية سنة 2027 الجديدة، حبيت أكتبلك الكلام ده من قلبي وأقولك إني بحبك أكتر من أي وقت فات، وإن وجودك في حياتي هو أجمل نعمة ربنا رزقني بيها وأحلى بداية لسنتي الجديدة. إنتِ مش بس حبيبتي، إنتِ ضحكتي وأماني وسندي وراحتي من كل تعب الدنيا، وكل يوم بيعدي وإحنا سوا بتأكد إنك أجمل اختيار في عمري كله. يا رب سنة 2027 وكل السنين الجاية تجمعنا دايماً على خير وفرحة، ونفضل إيدينا في إيد بعض نحقق كل أحلامنا سوا، وما يحرمنيش من وجودك ولا من صوتك ولا من ضحكتك أبداً.. كل عام وإنتِ معايا وفي قلبي العمر كله يا نن عيوني ✨💍❤️";
+let gIndex = 0, gTimer;
+function openGift() {
+    document.getElementById("gift-modal").style.display = "flex";
+    const box = document.getElementById("typed-msg");
+    box.innerHTML = ""; gIndex = 0; clearInterval(gTimer);
+    gTimer = setInterval(() => {
+        if (gIndex < giftText.length) {
+            box.innerHTML += giftText.charAt(gIndex);
+            box.scrollTop = box.scrollHeight;
+            gIndex++;
+        } else { clearInterval(gTimer); }
+    }, 30);
+    const items = ["🎉","✨","❤️","💖","🎊","💍"];
+    for (let i = 0; i < 35; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.innerText = items[Math.floor(Math.random() * items.length)];
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.fontSize = (Math.random() * 14 + 16) + "px";
+        c.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+    }
+}
+function closeGift() { document.getElementById("gift-modal").style.display = "none"; clearInterval(gTimer); }
+function zoomImg(src) { document.getElementById("full-img").src = src; document.getElementById("img-modal").style.display = "flex"; }
 const startDate = new Date("2026-05-04T00:00:00").getTime();
 setInterval(() => {
     const d = Math.abs(new Date().getTime() - startDate);

@@ -90,7 +90,6 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
     </div>
 </div>
 
-<!-- شاشة الرسالة الزمنية التلقائية الجديدة -->
 <div id="time-screen">
     <div class="time-box">
         <span class="t-icon" id="time-icon">💌</span>
@@ -138,3 +137,148 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
 
 <div id="gift-modal">
     <div class="modal-box">
+        <h3>🎆 كل سنة وإنتِ معايا يا سووجى ❤️</h3>
+        <p id="typed-msg"></p>
+        <button class="close-btn" onclick="closeGift()">بحبك ❤️</button>
+    </div>
+</div>
+
+<div id="img-modal" onclick="this.style.display='none'">
+    <img id="full-img" src="" alt="تكبير">
+</div>
+
+<script>
+const correctPassword = "M.S i love you";
+const music = document.getElementById("bg-music");
+const musicBtn = document.getElementById("music-btn");
+const hearts = ["❤️","💖","💕","💗","💓"];
+
+setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart-particle";
+    h.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (Math.random() * 16 + 14) + "px";
+    h.style.animationDuration = (Math.random() * 4 + 5) + "s";
+    document.getElementById("hearts-bg").appendChild(h);
+    setTimeout(() => h.remove(), 9000);
+}, 550);
+
+document.addEventListener("pointerdown", function(e) {
+    const th = document.createElement("div");
+    th.className = "touch-heart";
+    th.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+    th.style.left = e.clientX + "px";
+    th.style.top = e.clientY + "px";
+    document.body.appendChild(th);
+    setTimeout(() => th.remove(), 900);
+});
+
+document.getElementById("pass-input").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") checkPassword();
+});
+
+function checkPassword() {
+    if (document.getElementById("pass-input").value.trim().toLowerCase() === correctPassword.toLowerCase()) {
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("search-screen").style.display = "flex";
+        startAutoSearch();
+    } else { document.getElementById("error-msg").style.display = "block"; }
+}
+
+const searchPhrase = "أجمل شيء دخلت به 2027";
+let sIndex = 0;
+function startAutoSearch() {
+    if (sIndex < searchPhrase.length) {
+        document.getElementById("search-text").innerHTML += searchPhrase.charAt(sIndex);
+        sIndex++;
+        setTimeout(startAutoSearch, 80);
+    } else { setTimeout(() => { document.getElementById("search-result").style.display = "block"; }, 500); }
+}
+
+function openTimeScreen() {
+    document.getElementById("search-screen").style.display = "none";
+    document.getElementById("time-screen").style.display = "flex";
+    
+    const hour = new Date().getHours();
+    let timeMsg = "";
+    
+    if (hour >= 5 && hour < 12) {
+        document.getElementById("time-icon").innerText = "☀️";
+        document.getElementById("time-title").innerText = "صباح الخير يا أجمل سووجى ❤️";
+        timeMsg = "حبيت أبدأ يومي بيكي وأقولك إن وجودك في حياتي هو أحلى صباح وأجمل بداية لكل يوم جديد.. ربنا يخليكي ليا يا نن عيوني ✨";
+    } else if (hour >= 12 && hour < 18) {
+        document.getElementById("time-icon").innerText = "🌤️";
+        document.getElementById("time-title").innerText = "رسالة ليكي في نص اليوم 💕";
+        timeMsg = "مهما كان يومي زحمة أو مشغول، إنتِ دايماً في بالي وبتوحشيني في كل ثانية.. حبيت أفكرك إني بحبك أوي ❤️";
+    } else {
+        document.getElementById("time-icon").innerText = "🌙";
+        document.getElementById("time-title").innerText = "رسالة ليكي في سهر الليل ✨";
+        timeMsg = "في هدوء الليل حبيت أقولك إنك أجمل حاجة حصلتلي، وإن التفكير فيكي هو أحلى راحة لقلبي بعد أي تعب.. بحبك يا سووجى ❤️";
+    }
+
+    const msgBox = document.getElementById("time-typed-msg");
+    msgBox.innerHTML = "";
+    let tIndex = 0;
+    const tTimer = setInterval(() => {
+        if (tIndex < timeMsg.length) {
+            msgBox.innerHTML += timeMsg.charAt(tIndex);
+            tIndex++;
+        } else {
+            clearInterval(tTimer);
+            document.getElementById("to-main-btn").style.display = "inline-block";
+        }
+    }, 45);
+}
+
+function openMainSite() {
+    document.getElementById("time-screen").style.display = "none";
+    document.getElementById("main-content").style.display = "block";
+    music.play().then(() => { musicBtn.innerText = "إيقاف ⏸️"; }).catch(() => { musicBtn.innerText = "تشغيل ▶️"; });
+}
+
+function toggleMusic() {
+    if (music.paused) { music.play(); musicBtn.innerText = "إيقاف ⏸️"; }
+    else { music.pause(); musicBtn.innerText = "تشغيل ▶️"; }
+}
+
+const giftText = "مع بداية سنة 2027 الجديدة، حبيت أكتبلك الكلام ده من قلبي وأقولك إني بحبك أكتر من أي وقت فات، وإن وجودك في حياتي هو أجمل نعمة ربنا رزقني بيها وأحلى بداية لسنتي الجديدة. إنتِ مش بس حبيبتي، إنتِ ضحكتي وأماني وسندي وراحتي من كل تعب الدنيا، وكل يوم بيعدي وإحنا سوا بتأكد إنك أجمل اختيار في عمري كله. يا رب سنة 2027 وكل السنين الجاية تجمعنا دايماً على خير وفرحة، ونفضل إيدينا في إيد بعض نحقق كل أحلامنا سوا، وما يحرمنيش من وجودك ولا من صوتك ولا من ضحكتك أبداً.. كل عام وإنتِ معايا وفي قلبي العمر كله يا نن عيوني ✨💍❤️";
+let gIndex = 0, gTimer;
+function openGift() {
+    document.getElementById("gift-modal").style.display = "flex";
+    const box = document.getElementById("typed-msg");
+    box.innerHTML = ""; gIndex = 0; clearInterval(gTimer);
+    gTimer = setInterval(() => {
+        if (gIndex < giftText.length) {
+            box.innerHTML += giftText.charAt(gIndex);
+            box.scrollTop = box.scrollHeight;
+            gIndex++;
+        } else { clearInterval(gTimer); }
+    }, 30);
+    const items = ["🎉","✨","❤️","💖","🎊","💍"];
+    for (let i = 0; i < 35; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.innerText = items[Math.floor(Math.random() * items.length)];
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.fontSize = (Math.random() * 14 + 16) + "px";
+        c.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+    }
+}
+
+function closeGift() { document.getElementById("gift-modal").style.display = "none"; clearInterval(gTimer); }
+function zoomImg(src) { document.getElementById("full-img").src = src; document.getElementById("img-modal").style.display = "flex"; }
+
+const startDate = new Date("2026-05-04T00:00:00").getTime();
+setInterval(() => {
+    const d = Math.abs(new Date().getTime() - startDate);
+    document.getElementById("days").innerText = Math.floor(d / 86400000);
+    document.getElementById("hours").innerText = Math.floor((d % 86400000) / 3600000);
+    document.getElementById("minutes").innerText = Math.floor((d % 3600000) / 60000);
+    document.getElementById("seconds").innerText = Math.floor((d % 60000) / 1000);
+}, 1000);
+</script>
+</body>
+</html>

@@ -15,8 +15,8 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
 @keyframes touchPop{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(-50%,-95px) scale(1.6);opacity:0}}
 .confetti{position:fixed;top:-20px;z-index:10002;pointer-events:none;animation:confettiFall linear forwards}
 @keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}
-#login-screen,#search-screen{position:fixed;inset:0;background:rgba(10,10,25,.96);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;padding:20px;text-align:center}
-#search-screen{display:none;z-index:9998;background:rgba(11,11,26,.96)}
+#login-screen,#search-screen,#daily-screen{position:fixed;inset:0;background:rgba(10,10,25,.96);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;padding:20px;text-align:center}
+#search-screen,#daily-screen{display:none;z-index:9998;background:rgba(11,11,26,.96)}
 .login-box{background:rgba(255,255,255,.08);padding:35px 25px;border-radius:25px;border:1px solid rgba(255,107,129,.3);max-width:360px;width:100%}
 .login-box h2{margin-bottom:10px;color:#ff6b81}
 .login-box p{margin-bottom:20px;font-size:14px;color:#ddd}
@@ -30,6 +30,11 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
 @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
 #search-result h2{color:#ff6b81;margin-bottom:10px}
 #search-result p{font-size:22px;font-weight:bold;margin-bottom:20px}
+.daily-box{background:linear-gradient(135deg,#24243e,#302b63);border:2px solid rgba(255,107,129,.75);border-radius:25px;padding:30px 22px;max-width:560px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.45);animation:pop .5s ease}
+.daily-icon{font-size:42px;margin-bottom:12px}
+#daily-period{color:#ff8fa3;font-size:22px;margin-bottom:16px}
+#daily-message{font-size:19px;line-height:2.1;color:#fff;min-height:150px;margin-bottom:22px;white-space:pre-wrap}
+#daily-screen .enter-btn{margin-top:8px}
 #main-content{display:none;position:relative;z-index:1;max-width:850px;margin:0 auto;padding:30px 15px 50px}
 .music-bar{background:rgba(255,107,129,.18);border:1px solid rgba(255,107,129,.4);border-radius:50px;padding:10px 20px;margin-bottom:25px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .music-bar span{font-size:15px;color:#ff8fa3;font-weight:bold}
@@ -58,10 +63,12 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
 .modal-box p{font-size:16px;line-height:1.95;color:#fff;margin-bottom:20px;max-height:55vh;overflow-y:auto;padding:0 6px}
 .close-btn{padding:10px 30px;border:none;border-radius:20px;background:#ff6b81;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
 #full-img{max-width:95%;max-height:85vh;border-radius:18px;border:3px solid #ff6b81;box-shadow:0 0 30px rgba(255,107,129,.6)}
+@media(max-width:480px){.counter-grid{gap:6px}.time-card{padding:12px 3px}.time-card span{font-size:19px}.time-card small{font-size:11px}#daily-message{font-size:17px}}
 </style>
 </head>
 <body>
 <div id="hearts-bg"></div>
+
 <div id="login-screen">
     <div class="login-box">
         <h2>🔒 عالم سووجى الخاص</h2>
@@ -71,6 +78,7 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
         <p id="error-msg">❌ كلمة المرور غير صحيحة!</p>
     </div>
 </div>
+
 <div id="search-screen">
     <div class="search-bar">
         <span id="search-text"></span>
@@ -79,10 +87,21 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
     <div id="search-result">
         <h2>✨ وجدناها ✨</h2>
         <p>هي سووجى نن عيونك ❤️</p>
+        <button class="enter-btn" onclick="openDailyScreen()">اعرض رسالتي ليكي 💌</button>
+    </div>
+</div>
+
+<div id="daily-screen">
+    <div class="daily-box">
+        <div class="daily-icon" id="daily-icon">☀️</div>
+        <h2 id="daily-period">رسالة الصباح</h2>
+        <p id="daily-message"></p>
         <button class="enter-btn" onclick="openMainSite()">ادخل لباقي المفاجأة 🎁</button>
     </div>
 </div>
+
 <div id="main-content">
+    <!-- يجب وضع song.mp4 في نفس مجلد ملف HTML -->
     <video id="bg-music" src="song.mp4" loop playsinline preload="auto" style="display:none"></video>
     <div class="music-bar">
         <span>🎵 أغنيتنا الخاصة</span>
@@ -100,6 +119,7 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
             </div>
         </div>
     </div>
+
     <div class="section-title">💍 بطاقات وعودنا لبعض</div>
     <div class="cards-grid">
         <div class="card"><span class="card-icon">🤍</span><h4>الوعد الأول</h4><p>أنا عمري ما هسيبك وهفضل جنبك طول عمري.</p></div>
@@ -107,16 +127,20 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
         <div class="card"><span class="card-icon">❤️</span><h4>الوعد الثالث</h4><p>هفضل أحبك لحد آخر نفس فيا وعمري ما أحب غيرك.</p></div>
         <div class="card her-card full-card"><span class="card-icon">💙</span><h4>وعد سووجى ليا</h4><p>وعد أن إحنا نفضل سوا ونحاول على قد ما نقدر نبسط بعض. ✨</p></div>
     </div>
+
     <div class="section-title">📸 بطاقات ذكرياتنا (اضغطي على الصورة لتكبيرها)</div>
     <div class="cards-grid">
+        <!-- يجب وضع الصور الثلاث بجوار ملف HTML وبنفس هذه الأسماء -->
         <div class="card photo-card"><img src="photo1.jpg" onclick="zoomImg(this.src)" alt="ذكرى 1"><p>نورك منور حياتي دايماً 💙✨</p></div>
         <div class="card photo-card"><img src="photo2.jpg" onclick="zoomImg(this.src)" alt="ذكرى 2"><p>أحلى وألطف حاجة بتفرح قلبي كل يوم 🥰</p></div>
         <div class="card photo-card"><img src="photo3.jpg" onclick="zoomImg(this.src)" alt="ذكرى 3"><p>مهما بعدتنا المسافات، مكانك جوه قلبي 💋❤️</p></div>
     </div>
+
     <div class="gift-section">
         <button class="gift-btn" onclick="openGift()">إضغط هنا 💌</button>
     </div>
 </div>
+
 <div id="gift-modal">
     <div class="modal-box">
         <h3>🎆 كل سنة وإنتِ معايا يا سووجى ❤️</h3>
@@ -124,14 +148,17 @@ body{background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#1a1a2e);backgrou
         <button class="close-btn" onclick="closeGift()">بحبك ❤️</button>
     </div>
 </div>
+
 <div id="img-modal" onclick="this.style.display='none'">
     <img id="full-img" src="" alt="تكبير">
 </div>
+
 <script>
 const correctPassword = "M.S i love you";
 const music = document.getElementById("bg-music");
 const musicBtn = document.getElementById("music-btn");
 const hearts = ["❤️","💖","💕","💗","💓"];
+
 setInterval(() => {
     const h = document.createElement("div");
     h.className = "heart-particle";
@@ -142,6 +169,7 @@ setInterval(() => {
     document.getElementById("hearts-bg").appendChild(h);
     setTimeout(() => h.remove(), 9000);
 }, 550);
+
 document.addEventListener("pointerdown", function(e) {
     const th = document.createElement("div");
     th.className = "touch-heart";
@@ -151,47 +179,170 @@ document.addEventListener("pointerdown", function(e) {
     document.body.appendChild(th);
     setTimeout(() => th.remove(), 900);
 });
+
 document.getElementById("pass-input").addEventListener("keypress", function(e) {
     if (e.key === "Enter") checkPassword();
 });
+
 function checkPassword() {
     if (document.getElementById("pass-input").value.trim().toLowerCase() === correctPassword.toLowerCase()) {
         document.getElementById("login-screen").style.display = "none";
         document.getElementById("search-screen").style.display = "flex";
         startAutoSearch();
-    } else { document.getElementById("error-msg").style.display = "block"; }
+    } else {
+        document.getElementById("error-msg").style.display = "block";
+    }
 }
+
 const searchPhrase = "أجمل شيء دخلت به 2027";
 let sIndex = 0;
+
 function startAutoSearch() {
     if (sIndex < searchPhrase.length) {
         document.getElementById("search-text").innerHTML += searchPhrase.charAt(sIndex);
         sIndex++;
         setTimeout(startAutoSearch, 80);
-    } else { setTimeout(() => { document.getElementById("search-result").style.display = "block"; }, 500); }
+    } else {
+        setTimeout(() => {
+            document.getElementById("search-result").style.display = "block";
+        }, 500);
+    }
 }
-function openMainSite() {
+
+/* الرسائل الأربع: التوقيت حسب منطقة مصر */
+const dailyMessages = {
+    morning: {
+        icon: "☀️",
+        title: "رسالة الصباح",
+        text: "صباح الخير يا أجمل سووجى في الدنيا ❤️ أتمنى يومك يبدأ بابتسامة حلوة زيك، وتفضلي مبسوطة طول اليوم. حبيت أكون أول حد يفكرك إن فيه حد بيتمنالك الخير والفرحة في كل لحظة. صباحك جميل يا نن عيوني 🥹💕"
+    },
+    midday: {
+        icon: "💌",
+        title: "رسالة منتصف اليوم",
+        text: "عارفة يا سووجى؟ مهما كنت مشغول، بلاقي نفسي بفكر فيكي من غير ما أحس. نفسي أعرف يومك عامل إيه، وهل ابتسمتي النهارده ولا لسه؟ وحشتيني، وحبيت أفكرك إنك دايمًا في بالي ❤️"
+    },
+    evening: {
+        icon: "🌹",
+        title: "الرسالة المسائية",
+        text: "مساء الخير على أجمل إنسانة ❤️ خلص اليوم، بس إنتِ لسه أجمل حاجة في تفكيري. أتمنى يكون يومك كان حلو، ولو كان متعب أتمنى بكرة يعوضك عن كل حاجة وحشة. خليكي دايمًا بخير يا سووجى ✨"
+    },
+    night: {
+        icon: "🌙",
+        title: "رسالة آخر الليل",
+        text: "قبل ما تنامي حبيت أقولك إن وجودك في حياتي حاجة غالية عندي جدًا. أتمنى تنامي مرتاحة وبالك هادي، وتصحى بكرة على أخبار حلوة وضحكة من قلبك. تصبحي على خير يا نن عيوني، وأحلام سعيدة🌛💘"
+    }
+};
+
+function getEgyptHour() {
+    const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Africa/Cairo",
+        hour: "2-digit",
+        hourCycle: "h23"
+    }).formatToParts(new Date());
+
+    return Number(parts.find(part => part.type === "hour").value);
+}
+
+function getCurrentPeriod() {
+    const hour = getEgyptHour();
+
+    if (hour >= 6 && hour < 12) return "morning";
+    if (hour >= 12 && hour < 17) return "midday";
+    if (hour >= 17 && hour < 22) return "evening";
+    return "night";
+}
+
+let lastDisplayedPeriod = null;
+let dailyTypingTimer = null;
+
+function showDailyMessage(force = false) {
+    const period = getCurrentPeriod();
+
+    if (!force && period === lastDisplayedPeriod) return;
+
+    lastDisplayedPeriod = period;
+
+    const message = dailyMessages[period];
+    const icon = document.getElementById("daily-icon");
+    const title = document.getElementById("daily-period");
+    const output = document.getElementById("daily-message");
+
+    icon.textContent = message.icon;
+    title.textContent = message.title;
+    output.textContent = "";
+
+    clearInterval(dailyTypingTimer);
+
+    let index = 0;
+    dailyTypingTimer = setInterval(() => {
+        if (index < message.text.length) {
+            output.textContent += message.text.charAt(index);
+            index++;
+        } else {
+            clearInterval(dailyTypingTimer);
+        }
+    }, 35);
+}
+
+function openDailyScreen() {
     document.getElementById("search-screen").style.display = "none";
+    document.getElementById("daily-screen").style.display = "flex";
+    lastDisplayedPeriod = null;
+    showDailyMessage(true);
+}
+
+/* مراقبة تغيّر الفترة أثناء بقاء صفحة الرسالة مفتوحة */
+setInterval(() => {
+    if (document.getElementById("daily-screen").style.display === "flex") {
+        showDailyMessage();
+    }
+}, 30000);
+
+function openMainSite() {
+    document.getElementById("daily-screen").style.display = "none";
     document.getElementById("main-content").style.display = "block";
-    music.play().then(() => { musicBtn.innerText = "إيقاف ⏸️"; }).catch(() => { musicBtn.innerText = "تشغيل ▶️"; });
+
+    /* المتصفح قد يمنع التشغيل التلقائي؛ الزر يظل متاحًا للتشغيل اليدوي */
+    music.play().then(() => {
+        musicBtn.innerText = "إيقاف ⏸️";
+    }).catch(() => {
+        musicBtn.innerText = "تشغيل ▶️";
+    });
 }
+
 function toggleMusic() {
-    if (music.paused) { music.play(); musicBtn.innerText = "إيقاف ⏸️"; }
-    else { music.pause(); musicBtn.innerText = "تشغيل ▶️"; }
+    if (music.paused) {
+        music.play().then(() => {
+            musicBtn.innerText = "إيقاف ⏸️";
+        }).catch(() => {
+            musicBtn.innerText = "تعذر التشغيل";
+        });
+    } else {
+        music.pause();
+        musicBtn.innerText = "تشغيل ▶️";
+    }
 }
+
 const giftText = "مع بداية سنة 2027 الجديدة، حبيت أكتبلك الكلام ده من قلبي وأقولك إني بحبك أكتر من أي وقت فات، وإن وجودك في حياتي هو أجمل نعمة ربنا رزقني بيها وأحلى بداية لسنتي الجديدة. إنتِ مش بس حبيبتي، إنتِ ضحكتي وأماني وسندي وراحتي من كل تعب الدنيا، وكل يوم بيعدي وإحنا سوا بتأكد إنك أجمل اختيار في عمري كله. يا رب سنة 2027 وكل السنين الجاية تجمعنا دايماً على خير وفرحة، ونفضل إيدينا في إيد بعض نحقق كل أحلامنا سوا، وما يحرمنيش من وجودك ولا من صوتك ولا من ضحكتك أبداً.. كل عام وإنتِ معايا وفي قلبي العمر كله يا نن عيوني ✨💍❤️";
 let gIndex = 0, gTimer;
+
 function openGift() {
     document.getElementById("gift-modal").style.display = "flex";
     const box = document.getElementById("typed-msg");
-    box.innerHTML = ""; gIndex = 0; clearInterval(gTimer);
+    box.innerHTML = "";
+    gIndex = 0;
+    clearInterval(gTimer);
+
     gTimer = setInterval(() => {
         if (gIndex < giftText.length) {
             box.innerHTML += giftText.charAt(gIndex);
             box.scrollTop = box.scrollHeight;
             gIndex++;
-        } else { clearInterval(gTimer); }
+        } else {
+            clearInterval(gTimer);
+        }
     }, 30);
+
     const items = ["🎉","✨","❤️","💖","🎊","💍"];
     for (let i = 0; i < 35; i++) {
         const c = document.createElement("div");
@@ -204,16 +355,29 @@ function openGift() {
         setTimeout(() => c.remove(), 4000);
     }
 }
-function closeGift() { document.getElementById("gift-modal").style.display = "none"; clearInterval(gTimer); }
-function zoomImg(src) { document.getElementById("full-img").src = src; document.getElementById("img-modal").style.display = "flex"; }
+
+function closeGift() {
+    document.getElementById("gift-modal").style.display = "none";
+    clearInterval(gTimer);
+}
+
+function zoomImg(src) {
+    document.getElementById("full-img").src = src;
+    document.getElementById("img-modal").style.display = "flex";
+}
+
 const startDate = new Date("2026-05-04T00:00:00").getTime();
-setInterval(() => {
-    const d = Math.abs(new Date().getTime() - startDate);
+
+function updateCounter() {
+    const d = Math.abs(Date.now() - startDate);
     document.getElementById("days").innerText = Math.floor(d / 86400000);
     document.getElementById("hours").innerText = Math.floor((d % 86400000) / 3600000);
     document.getElementById("minutes").innerText = Math.floor((d % 3600000) / 60000);
     document.getElementById("seconds").innerText = Math.floor((d % 60000) / 1000);
-}, 1000);
+}
+
+updateCounter();
+setInterval(updateCounter, 1000);
 </script>
 </body>
 </html>
